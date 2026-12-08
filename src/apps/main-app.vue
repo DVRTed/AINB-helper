@@ -97,7 +97,7 @@ export default {
       custom_case_page: this.initial_is_custom_case_page,
       normalized_username: "", // username from the API
       normalized_usernames: [], // ditto, but multiple
-      anchor_date: this.initial_anchor_date || "2022-12-01",
+      anchor_date: this.initial_anchor_date || "2022-11-30",
       end_date: this.initial_end_date,
       progress: 0,
       edit_count: 0,
@@ -954,7 +954,7 @@ export default {
               class="ainb-date-input"
             />
             <p class="ainb-date-hint">
-              Defaults to December 2022, the public release date of ChatGPT.
+              Defaults to November 30, 2022, the public release date of ChatGPT.
             </p>
           </div>
 
