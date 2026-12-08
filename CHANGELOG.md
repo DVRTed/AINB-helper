@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.2.1](https://github.com/DVRTed/AINB-helper/compare/v2.2.0...v2.2.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* **main-app:** correct ChatGPT's public release date ([98f98cb](https://github.com/DVRTed/AINB-helper/commit/98f98cb709e985418b12e762cc82ca62ed9fd69b))
+
 ## [2.2.0](https://github.com/DVRTed/AINB-helper/compare/v2.1.1...v2.2.0) (2026-11-21)
 
 
