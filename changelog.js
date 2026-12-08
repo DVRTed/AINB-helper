@@ -1,5 +1,11 @@
 // {{Wikipedia:USync |repo=https://github.com/DVRTed/AINB-helper |ref=refs/heads/production |path=changelog.js}}
 /* <nowiki>
+== 2.2.1 (2026-12-08) ==
+
+=== Bug Fixes ===
+
+* '''main-app:''' correct ChatGPT's public release date ([https://github.com/DVRTed/AINB-helper/commit/98f98cb709e985418b12e762cc82ca62ed9fd69b 98f98cb])
+
 == 2.2.0 (2026-11-21) ==
 
 === Features ===
