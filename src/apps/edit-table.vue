@@ -596,6 +596,9 @@ returns { error: str } on error
         ? [...this.selected, article]
         : this.selected.filter((a) => a !== article);
     },
+    clear_selection() {
+      this.selected = [];
+    },
     apply_bulk_status(event) {
       const status = event.target.value;
       if (!status) return;
@@ -819,7 +822,7 @@ returns { error: str } on error
         <div v-if="selected_rows.length" class="ainb-bulk-bar">
           <strong>{{ selected_rows.length }} selected.</strong> Set status to:
           <select class="ainb-batch-status-select" @change="apply_bulk_status">
-            <option value="" selected disabled>Choose…</option>
+            <option value="" selected disabled>Choose...</option>
             <option
               v-for="option in status_options"
               :key="option.value"
@@ -828,6 +831,15 @@ returns { error: str } on error
               {{ option.label }}
             </option>
           </select>
+          <cdx-button
+            weight="quiet"
+            class="ainb-bulk-clear"
+            aria-label="Unselect all"
+            title="Unselect all"
+            @click="clear_selection"
+          >
+            &times;
+          </cdx-button>
         </div>
 
         <div class="ainb-dialog-footer">

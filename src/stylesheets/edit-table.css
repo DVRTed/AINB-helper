@@ -172,12 +172,19 @@
 }
 
 .ainb-bulk-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
     margin-bottom: 0.75rem;
     padding: 0.5rem 0.75rem;
     border: 1px solid var(--ainb-border-color-progressive);
     border-radius: 2px;
     background-color: var(--ainb-background-color-progressive-subtle);
     font-weight: 600;
+}
+
+.ainb-bulk-clear {
+    margin-left: auto;
 }
 
 .ainb-batch-edit-table .ainb-batch-edit-table-grid tbody tr.ainb-row-selected>td {
