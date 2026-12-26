@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.3.0](https://github.com/DVRTed/AINB-helper/compare/v2.2.1...v2.3.0) (2026-12-26)
+
+
+### Features
+
+* **batch-edit:** add clear-selection button ([a4ca744](https://github.com/DVRTed/AINB-helper/commit/a4ca74432313f92c51794060a7d9e1c4ba003fea))
+
 ## [2.2.1](https://github.com/DVRTed/AINB-helper/compare/v2.2.0...v2.2.1) (2026-12-08)
 
 
