@@ -1,5 +1,11 @@
 // {{Wikipedia:USync |repo=https://github.com/DVRTed/AINB-helper |ref=refs/heads/production |path=changelog.js}}
 /* <nowiki>
+== 2.3.0 (2026-12-26) ==
+
+=== Features ===
+
+* '''batch-edit:''' add clear-selection button ([https://github.com/DVRTed/AINB-helper/commit/a4ca74432313f92c51794060a7d9e1c4ba003fea a4ca744])
+
 == 2.2.1 (2026-12-08) ==
 
 === Bug Fixes ===
