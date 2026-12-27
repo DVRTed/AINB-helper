@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.4.0](https://github.com/DVRTed/AINB-helper/compare/v2.3.0...v2.4.0) (2026-12-27)
+
+
+### Features
+
+* **new-case-app:** freeze [[WP:AINB/AINB/Blank report]] to revision 1383730487 ([a8eb7e2](https://github.com/DVRTed/AINB-helper/commit/a8eb7e27c4fdac27ca799fc087ee8f1f77a093f5))
+
 ## [2.3.0](https://github.com/DVRTed/AINB-helper/compare/v2.2.1...v2.3.0) (2026-12-26)
 
 
