@@ -1,10 +1,16 @@
 // {{Wikipedia:USync |repo=https://github.com/DVRTed/AINB-helper |ref=refs/heads/production |path=changelog.js}}
 /* <nowiki>
+== 2.5.0 (2027-01-02) ==
+
+=== Features ===
+
+* '''author-highlight:''' add top contributors with shared caching ([https://github.com/DVRTed/AINB-helper/commit/ef4bcbe35ae5f7663eb341d06e3632b0ea08e9a5 ef4bcbe])
+
 == 2.4.0 (2026-12-27) ==
 
 === Features ===
 
-* '''new-case-app:''' freeze [[WP:AINB/AINB/Blank report]] to revision 1383730487 ([https://github.com/DVRTed/AINB-helper/commit/a8eb7e27c4fdac27ca799fc087ee8f1f77a093f5 a8eb7e2])
+* '''new-case-app:''' freeze [[Wikipedia:AI noticeboard/AINB/Blank report]] to revision 1383730487 ([https://github.com/DVRTed/AINB-helper/commit/a8eb7e27c4fdac27ca799fc087ee8f1f77a093f5 a8eb7e2])
 
 == 2.3.0 (2026-12-26) ==
 
