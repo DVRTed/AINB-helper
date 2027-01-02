@@ -1,6 +1,7 @@
 import {
   create_app,
   get_case_username,
+  normalize_title,
   set_case_origin,
   wgPageName,
 } from "../shared.js";
@@ -9,6 +10,7 @@ import AuthorHighlight from "../apps/author-highlight.vue";
 const WIKIWHO_API =
   "https://wikiwho.wmcloud.org/en/api/v1.0.0-beta/latest_rev_content/";
 const MAX_AFFECTED_LOOKUPS = 5;
+const AUTHORSHIP_CACHE = new Map();
 let active_affected_lookups = 0;
 
 // 2000 -> 2K
@@ -17,8 +19,8 @@ const convert_num = new Intl.NumberFormat("en", {
   maximumFractionDigits: 1,
 });
 
-// returns { error:... } for excepted failures and throws for unexpected
-export async function get_authorship_data(article, username) {
+// returns { error:... } for expected failures and throws for unexpected
+async function fetch_authorship_data(article, username) {
   const user_query = new URLSearchParams({
     action: "query",
     list: "users",
@@ -87,6 +89,30 @@ export async function get_authorship_data(article, username) {
   };
 }
 
+export function get_authorship_data(article, username, { force = false } = {}) {
+  const key = `${normalize_title(article)}\0${username}`;
+  if (!force && AUTHORSHIP_CACHE.has(key)) {
+    return AUTHORSHIP_CACHE.get(key);
+  }
+
+  const promise = fetch_authorship_data(article, username)
+    .then((result) => {
+      if (result?.error && AUTHORSHIP_CACHE.get(key) === promise) {
+        AUTHORSHIP_CACHE.delete(key);
+      }
+      return result;
+    })
+    .catch((err) => {
+      if (AUTHORSHIP_CACHE.get(key) === promise) {
+        AUTHORSHIP_CACHE.delete(key);
+      }
+      throw err;
+    });
+
+  AUTHORSHIP_CACHE.set(key, promise);
+  return promise;
+}
+
 export function init_check_affected() {
   $('tr[class*="aic-row-"]')
     .not(".ainb-check-affected-done")
@@ -109,6 +135,7 @@ export function init_check_affected() {
             $("a.ainb-check-pct").addClass("ainb-disabled");
           }
 
+          const is_recheck = $link.next("span.ainb-check-pct").length > 0;
           const $span = $("<span>")
             .addClass("ainb-check-pct")
             .text("checking...");
@@ -124,7 +151,9 @@ export function init_check_affected() {
               return;
             }
 
-            const data = await get_authorship_data(article, username);
+            const data = await get_authorship_data(article, username, {
+              force: is_recheck,
+            });
             if (data.error) {
               $span.text(data.error);
               return;
