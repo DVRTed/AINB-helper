@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.5.0](https://github.com/DVRTed/AINB-helper/compare/v2.4.0...v2.5.0) (2027-01-02)
+
+
+### Features
+
+* **author-highlight:** add top contributors with shared caching ([ef4bcbe](https://github.com/DVRTed/AINB-helper/commit/ef4bcbe35ae5f7663eb341d06e3632b0ea08e9a5))
+
 ## [2.4.0](https://github.com/DVRTed/AINB-helper/compare/v2.3.0...v2.4.0) (2026-12-27)
 
 
